@@ -1,3 +1,4 @@
+
 name: Build Digital Munim APK
 
 on:
@@ -27,9 +28,25 @@ jobs:
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
 
-      - name: Setup Android Project
+      - name: Prepare Web Files
         run: |
-          npx cap init "Digital Munim" "com.jaysoni.digitalmunim" --web-dir=.
+          mkdir -p www
+          find . -maxdepth 1 -mindepth 1 \
+            ! -name www \
+            ! -name .git \
+            ! -name .github \
+            ! -name android \
+            ! -name node_modules \
+            ! -name package.json \
+            ! -name package-lock.json \
+            ! -name capacitor.config.json \
+            -exec cp -r {} www/ \;
+
+          test -f www/index.html
+
+      - name: Setup Android
+        run: |
+          npx cap init "Digital Munim" "com.jaysoni.digitalmunim" --web-dir=www
           npx cap add android
 
       - name: Build APK
