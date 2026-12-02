@@ -15,10 +15,10 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Setup Java 21
         uses: actions/setup-java@v4
@@ -42,10 +42,13 @@ jobs:
 
           test -f www/index.html
 
-      - name: Initialize Capacitor
+      - name: Install Capacitor
         run: |
           npm init -y
           npm install @capacitor/core@latest @capacitor/cli@latest @capacitor/android@latest
+
+      - name: Initialize Android Project
+        run: |
           npx cap init "Digital Munim" "com.jaysoni.digitalmunim" --web-dir=www
           npx cap add android
 
@@ -68,7 +71,7 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Build Android APK
+      - name: Build APK
         run: |
           cd android
           chmod +x gradlew
