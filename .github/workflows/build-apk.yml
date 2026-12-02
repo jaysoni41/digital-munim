@@ -17,11 +17,12 @@ jobs:
         with:
           node-version: 20
 
-            - name: Setup Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: '21'
+
       - name: Install Capacitor
         run: |
           npm init -y
@@ -40,7 +41,6 @@ jobs:
             ! -name package-lock.json \
             ! -name capacitor.config.json \
             -exec cp -r {} www/ \;
-
           test -f www/index.html
 
       - name: Setup Android
