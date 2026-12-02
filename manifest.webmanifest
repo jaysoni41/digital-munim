@@ -1,0 +1,26 @@
+{
+ "name": "डिजिटल मुनीम",
+ "short_name": "मुनीम",
+ "description": "दुकानदारों के लिए डिजिटल हिसाब-किताब",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "lang": "hi",
+ "background_color": "#4a0f24",
+ "theme_color": "#7b1e3a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
